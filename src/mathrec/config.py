@@ -1,13 +1,32 @@
-"""Project paths and shared settings."""
+"""Project paths and shared settings.
+
+Paths default to folders inside the repo. On Colab (or anywhere else) override
+them with environment variables *before* importing mathrec, e.g.
+
+    os.environ["MATHREC_DATA"] = "/content/data"            # fast local disk
+    os.environ["MATHREC_PROCESSED"] = "/content/drive/MyDrive/CPSC483/processed"
+    os.environ["MATHREC_OUTPUTS"] = "/content/drive/MyDrive/CPSC483/outputs"
+
+`notebooks/00_colab_setup.ipynb` sets these for you.
+"""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data"
-RAW, INTERIM, PROCESSED = DATA / "raw", DATA / "interim", DATA / "processed"
-OUTPUTS = ROOT / "outputs"
 
-CROHME_DIR = RAW / "CROHME23"
-MATHWRITING_DIR = RAW / "mathwriting-2024"
+
+def _path(var, default):
+    return Path(os.environ.get(var, default)).expanduser()
+
+
+DATA = _path("MATHREC_DATA", ROOT / "data")
+RAW = _path("MATHREC_RAW", DATA / "raw")
+INTERIM = _path("MATHREC_INTERIM", DATA / "interim")
+PROCESSED = _path("MATHREC_PROCESSED", DATA / "processed")
+OUTPUTS = _path("MATHREC_OUTPUTS", ROOT / "outputs")
+
+CROHME_DIR = _path("MATHREC_CROHME", RAW / "CROHME23")
+MATHWRITING_DIR = _path("MATHREC_MATHWRITING", RAW / "mathwriting-2024")
 
 # CROHME folders under INKML/ (see data/README.md for why these splits)
 CROHME_SPLITS = {
@@ -20,3 +39,10 @@ CROHME_SPLITS = {
 IMG_SIZE = 32  # or 45
 IMG_PAD = 2
 SEED = 483
+
+
+def summary():
+    """Print where mathrec will read and write, and whether each folder exists."""
+    for name in ["DATA", "RAW", "INTERIM", "PROCESSED", "OUTPUTS", "CROHME_DIR", "MATHWRITING_DIR"]:
+        p = globals()[name]
+        print(f"{name:16s} {'ok     ' if p.exists() else 'MISSING'} {p}")

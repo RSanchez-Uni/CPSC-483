@@ -15,5 +15,9 @@ def hog_features(X, pixels_per_cell=(4, 4), cells_per_block=(2, 2), orientations
     ])
 
 
-def make_model(C=1.0):
-    return make_pipeline(StandardScaler(), LinearSVC(C=C, class_weight="balanced", max_iter=5000))
+def make_model(C=0.01):
+    """Standardize + linear SVM. C=1.0 converges very slowly on ~1,800 HOG features
+    (minutes on a few thousand symbols, hours on 30k); C around 0.01 trains in seconds.
+    Tune C on the validation split. dual=False is faster when samples > features."""
+    return make_pipeline(StandardScaler(),
+                         LinearSVC(C=C, class_weight="balanced", dual=False, max_iter=5000))

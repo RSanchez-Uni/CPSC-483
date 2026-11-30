@@ -49,6 +49,18 @@ python -m mathrec.data.mathwriting
 
 Then train and evaluate from the notebooks in `notebooks/`.
 
+### Google Colab
+
+The final runs use free Colab. Open `notebooks/00_colab_setup.ipynb` in Colab
+(File > Open notebook > GitHub) and run it once per session. It mounts Drive,
+clones and installs this repo, checks for a GPU, unpacks the datasets from Drive
+to local disk and points `mathrec.config` at them. Notebooks 01 to 05 start with
+the same short setup cell, so each one also works on its own.
+
+Data folders can be moved anywhere with environment variables (`MATHREC_DATA`,
+`MATHREC_PROCESSED`, `MATHREC_OUTPUTS`, `MATHREC_CROHME`, `MATHREC_MATHWRITING`);
+see `src/mathrec/config.py`.
+
 ## Layout
 
 ```
@@ -56,10 +68,12 @@ data/            raw/ interim/ processed/ (git-ignored)
 notebooks/       exploration, training and figures for the report
 outputs/         saved models, metrics, plots (git-ignored)
 src/mathrec/
-  config.py      paths, splits, image size, seed
+  config.py      paths (overridable by env vars), splits, image size, seed
+  colab.py       Colab helpers: GPU check, seeding, unpack datasets from Drive
   data/          InkML reading, rendering, label normalization, dataset cutting, loaders
   models/        cnn.py (default model), hog_svm.py (fallback)
   reassemble.py  symbols + boxes -> LaTeX
+  figures.py     report figures (outputs/figures, PNG + PDF) and result tables (outputs/tables)
   evaluate.py    symbol- and expression-level metrics
 tests/           pytest sanity checks
 ```

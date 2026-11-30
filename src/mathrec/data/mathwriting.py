@@ -83,6 +83,19 @@ def save(out, source, label, name, arr, ink_id, writer):
     writer.writerow([os.path.relpath(p, out), label, source, ink_id])
 
 
+def extract(root, out, size=32, pad=2, synthetic=False):
+    """Cut the human symbols (and optionally the synthetic inks) into OUT/labels.csv + PNGs."""
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "labels.csv"), "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["path", "label", "source", "ink_id"])
+        h = human_symbols(root, out, size, pad, w)
+        print(f"human symbols: {h}")
+        if synthetic:
+            s, unsure = synthetic_symbols(root, out, size, pad, w)
+            print(f"synthetic symbols: {s} ({unsure} strokes had <90% of points inside their box)")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=str(config.MATHWRITING_DIR))
@@ -91,12 +104,4 @@ if __name__ == "__main__":
     ap.add_argument("--pad", type=int, default=config.IMG_PAD)
     ap.add_argument("--synthetic", action="store_true", help="also cut the synthetic inks")
     a = ap.parse_args()
-    os.makedirs(a.out, exist_ok=True)
-    with open(os.path.join(a.out, "labels.csv"), "w", newline="") as fh:
-        w = csv.writer(fh)
-        w.writerow(["path", "label", "source", "ink_id"])
-        h = human_symbols(a.root, a.out, a.size, a.pad, w)
-        print(f"human symbols: {h}")
-        if a.synthetic:
-            s, unsure = synthetic_symbols(a.root, a.out, a.size, a.pad, w)
-            print(f"synthetic symbols: {s} ({unsure} strokes had <90% of points inside their box)")
+    extract(a.root, a.out, a.size, a.pad, a.synthetic)
