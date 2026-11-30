@@ -1,0 +1,19 @@
+# Core data handling
+numpy>=1.26
+pandas>=2.1
+Pillow>=10.0
+
+# Classic ML baseline (HOG + SVM) and metrics
+scikit-learn>=1.4
+scikit-image>=0.22
+
+# CNN (install the CUDA build from pytorch.org if you have an NVIDIA GPU)
+torch>=2.2
+torchvision>=0.17
+
+# Plots, notebooks, utilities
+matplotlib>=3.8
+seaborn>=0.13
+jupyter>=1.0
+tqdm>=4.66
+pytest>=8.0

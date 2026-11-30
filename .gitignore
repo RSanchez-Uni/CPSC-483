@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data: datasets are large and licensed (CC BY-NC-SA). Never commit them.
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+*.zip
+*.tgz
+*.tar.gz
+
+# Training outputs
+outputs/*
+!outputs/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.joblib
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
