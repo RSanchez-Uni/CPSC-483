@@ -13,3 +13,5 @@ Notebooks:
 3. `03_train_cnn.ipynb`: training curves, accuracy, macro F1, confusion matrix.
 4. `04_cross_dataset.ipynb`: CROHME-trained model on MathWriting symbols; per-class drops.
 5. `05_expressions.ipynb`: reassembly, expression rate vs. length, flat vs. 2-D expressions.
+
+All six in one: `full_pipeline.ipynb` runs parts 00 to 05 top to bottom in a single Colab session (one setup cell, one imports cell, full-data defaults).
