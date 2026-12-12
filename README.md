@@ -47,15 +47,14 @@ python -m mathrec.data.crohme                # full run
 python -m mathrec.data.mathwriting
 ```
 
-Then train and evaluate from the notebooks in `notebooks/`.
+Then train and evaluate with `notebooks/full_pipeline.ipynb`.
 
 ### Google Colab
 
-The final runs use free Colab. Open `notebooks/00_colab_setup.ipynb` in Colab
-(File > Open notebook > GitHub) and run it once per session. It mounts Drive,
-clones and installs this repo, checks for a GPU, unpacks the datasets from Drive
-to local disk and points `mathrec.config` at them. Notebooks 01 to 05 start with
-the same short setup cell, so each one also works on its own.
+The final runs use free Colab. Open `notebooks/full_pipeline.ipynb` in Colab
+and run all cells. Its part 00 mounts Drive, installs this repo, checks for a
+GPU, unpacks the datasets from Drive to local disk and points `mathrec.config`
+at them; parts 01 to 05 then run the experiments.
 
 Data folders can be moved anywhere with environment variables (`MATHREC_DATA`,
 `MATHREC_PROCESSED`, `MATHREC_OUTPUTS`, `MATHREC_CROHME`, `MATHREC_MATHWRITING`);

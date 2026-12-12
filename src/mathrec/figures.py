@@ -1,16 +1,16 @@
 """Report-quality figures. Every function returns the matplotlib Figure and,
 if `save=True`, writes it to OUTPUTS/figures/<name>.png (300 dpi) and .pdf.
 
-Figure numbers match the final report:
-  fig1  sample rendered symbols, CROHME vs MathWriting      (notebook 02)
-  fig2  CNN training curves                                  (notebook 03)
-  fig3  confusion matrix, 15 most-confused classes          (notebook 03)
-  fig4  per-class F1, 15 largest drops, in- vs cross-dataset (notebook 04)
-  fig5  expression accuracy vs length against p^n           (notebook 05)
-  figA1 class frequencies in CROHME train (appendix)        (notebook 01)
-  figA2 MathWriting failure sheet (appendix)                 (notebook 04)
-  figA3 full confusion matrix, all classes (appendix)        (notebook 03)
-  figA4 per-class F1, all shared classes (appendix)          (notebook 04)
+Figure numbers match the final report (parts are those of notebooks/full_pipeline.ipynb):
+  fig1  sample rendered symbols, CROHME vs MathWriting      (part 02)
+  fig2  CNN training curves                                  (part 03)
+  fig3  confusion matrix, 15 most-confused classes          (part 03)
+  fig4  per-class F1, 15 largest drops, in- vs cross-dataset (part 04)
+  fig5  expression accuracy vs length against p^n           (part 05)
+  figA1 class frequencies in CROHME train (appendix)        (part 01)
+  figA2 MathWriting failure sheet (appendix)                 (part 04)
+  figA3 full confusion matrix, all classes (appendix)        (part 03)
+  figA4 per-class F1, all shared classes (appendix)          (part 04)
 """
 import os
 from pathlib import Path

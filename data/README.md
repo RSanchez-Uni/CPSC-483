@@ -34,10 +34,10 @@ Upload the archives to Drive as they are (don't unzip them there):
 MyDrive/CPSC483/
   datasets/CROHME23.zip
   datasets/mathwriting-2024.tgz
-  processed/      <- written by notebook 02, kept between sessions
+  processed/      <- written by part 02 of full_pipeline.ipynb, kept between sessions
   outputs/        <- models, metrics and figures, kept between sessions
 ```
 
-`00_colab_setup.ipynb` copies the archives to the Colab machine's local disk
+Part 00 of `full_pipeline.ipynb` copies the archives to the Colab machine's local disk
 (`/content/data/raw`) and unpacks them each session, because reading many small
 files from Drive is very slow.
