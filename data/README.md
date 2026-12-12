@@ -32,6 +32,7 @@ Upload the archives to Drive as they are (don't unzip them there):
 
 ```
 MyDrive/CPSC483/
+  code/           <- this project's code folder (src/, pyproject.toml, ...)
   datasets/CROHME23.zip
   datasets/mathwriting-2024.tgz
   processed/      <- written by part 02 of full_pipeline.ipynb, kept between sessions
