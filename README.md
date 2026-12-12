@@ -9,7 +9,7 @@ expression, so accuracy loss can be traced to a specific step:
 1. **Cut**: group each expression's strokes into symbols with the dataset's ground-truth
    stroke groups and render each to a 32x32 image (`mathrec.data.crohme`, `mathrec.data.mathwriting`).
 2. **Recognize**: classify each symbol image (~101 classes) with a CNN (`mathrec.models.cnn`);
-   HOG + linear SVM is the fallback (`mathrec.models.hog_svm`).
+   HOG + linear SVM is the baseline (`mathrec.models.hog_svm`).
 3. **Reassemble**: order symbols left to right, with simple superscript/fraction rules (`mathrec.reassemble`).
 4. **Score**: symbol accuracy, macro F1, confusion matrix; expression rate (<=0/1/2/3 errors) and
    symbol error rate (`mathrec.evaluate`).
@@ -67,11 +67,13 @@ see `src/mathrec/config.py`.
 data/            raw/ interim/ processed/ (git-ignored)
 notebooks/       exploration, training and figures for the report
 outputs/         saved models, metrics, plots (git-ignored)
+scripts/         strokes_to_symbols.py: the earlier MathWriting exploration script that
+                 src/mathrec/data/mathwriting.py was ported from
 src/mathrec/
   config.py      paths (overridable by env vars), splits, image size, seed
   colab.py       Colab helpers: GPU check, seeding, unpack datasets from Drive
   data/          InkML reading, rendering, label normalization, dataset cutting, loaders
-  models/        cnn.py (default model), hog_svm.py (fallback)
+  models/        cnn.py (main model), hog_svm.py (baseline)
   reassemble.py  symbols + boxes -> LaTeX
   figures.py     report figures (outputs/figures, PNG + PDF) and result tables (outputs/tables)
   evaluate.py    symbol- and expression-level metrics

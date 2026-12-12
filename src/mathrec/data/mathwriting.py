@@ -1,4 +1,4 @@
-"""Cut MathWriting into labeled symbol images (ported from strokes_to_symbols.py).
+"""Cut MathWriting into labeled symbol images (ported from scripts/strokes_to_symbols.py).
 
 Usage:
     python -m mathrec.data.mathwriting [--root data/raw/mathwriting-2024] [--out data/interim/mathwriting] [--synthetic]
