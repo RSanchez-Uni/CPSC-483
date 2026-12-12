@@ -4,13 +4,13 @@ if `save=True`, writes it to OUTPUTS/figures/<name>.png (300 dpi) and .pdf.
 Figure numbers match the final report:
   fig1  sample rendered symbols, CROHME vs MathWriting      (notebook 02)
   fig2  CNN training curves                                  (notebook 03)
-  fig3  confusion matrix on CROHME2019_test                  (notebook 03)
-  fig4  per-class F1, in-dataset vs cross-dataset            (notebook 04)
+  fig3  confusion matrix, 15 most-confused classes          (notebook 03)
+  fig4  per-class F1, 15 largest drops, in- vs cross-dataset (notebook 04)
   fig5  expression accuracy vs length against p^n           (notebook 05)
   figA1 class frequencies in CROHME train (appendix)        (notebook 01)
   figA2 MathWriting failure sheet (appendix)                 (notebook 04)
-  fig3b most-confused classes only (slide-sized)             (notebook 03)
-  fig4b largest per-class drops only (slide-sized)           (notebook 04)
+  figA3 full confusion matrix, all classes (appendix)        (notebook 03)
+  figA4 per-class F1, all shared classes (appendix)          (notebook 04)
 """
 import os
 from pathlib import Path
@@ -109,9 +109,9 @@ def training_curves(history, best_epoch=None, save_it=True, out_dir=None):
     return _finish(fig, "fig2_cnn_training_curves", save_it, out_dir)
 
 
-# ---------------------------------------------------------------- Figure 3
+# ---------------------------------------------------------- Figures 3 and A3
 def confusion_matrix(cm, classes, title="CNN confusion matrix, CROHME2019_test (row-normalized)",
-                     name="fig3_confusion_matrix", save_it=True, out_dir=None):
+                     name="figA3_confusion_matrix", save_it=True, out_dir=None):
     cm = np.asarray(cm, dtype=float)
     norm = cm / cm.sum(1, keepdims=True).clip(1)
     k = len(classes)
@@ -142,12 +142,12 @@ def confusion_top(cm, classes, n=15, save_it=True, out_dir=None):
     keep = np.sort(np.argsort(errors)[::-1][:n])
     return confusion_matrix(cm[np.ix_(keep, keep)], [classes[i] for i in keep],
                             title=f"Most-confused {len(keep)} classes, CROHME2019_test (row-normalized)",
-                            name="fig3b_confusion_top", save_it=save_it, out_dir=out_dir)
+                            name="fig3_confusion_top", save_it=save_it, out_dir=out_dir)
 
 
-# ---------------------------------------------------------------- Figure 4
+# ---------------------------------------------------------- Figures 4 and A4
 def per_class_f1(per_class, a="CROHME2019_test", b="MathWriting", top=None,
-                 name="fig4_per_class_f1", save_it=True, out_dir=None):
+                 name="figA4_per_class_f1", save_it=True, out_dir=None):
     """per_class: DataFrame indexed by class with columns a, b (F1) and optionally mw_support.
     Sorted by drop (a - b), largest drop at the top. top=N keeps only the N largest drops."""
     df = per_class.copy()
@@ -174,7 +174,7 @@ def per_class_f1(per_class, a="CROHME2019_test", b="MathWriting", top=None,
 
 
 def per_class_f1_top(per_class, n=15, save_it=True, out_dir=None, **kw):
-    return per_class_f1(per_class, top=n, name="fig4b_per_class_f1_top", save_it=save_it, out_dir=out_dir, **kw)
+    return per_class_f1(per_class, top=n, name="fig4_per_class_f1_top", save_it=save_it, out_dir=out_dir, **kw)
 
 
 # ---------------------------------------------------------------- Figure 5

@@ -1,4 +1,4 @@
-"""Fallback model: HOG features + linear SVM (cheap to train on a CPU)."""
+"""Baseline model: HOG features + linear SVM (cheap to train on a CPU)."""
 import numpy as np
 from skimage.feature import hog
 from sklearn.pipeline import make_pipeline
