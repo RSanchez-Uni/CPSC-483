@@ -1,6 +1,6 @@
 """Project paths and shared settings.
 
-Paths default to folders inside the repo. On Colab (or anywhere else) override
+Paths default to folders inside the project folder. On Colab (or anywhere else) override
 them with environment variables *before* importing mathrec, e.g.
 
     os.environ["MATHREC_DATA"] = "/content/data"            # fast local disk
