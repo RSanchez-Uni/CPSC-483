@@ -7,7 +7,7 @@ them with environment variables *before* importing mathrec, e.g.
     os.environ["MATHREC_PROCESSED"] = "/content/drive/MyDrive/CPSC483/processed"
     os.environ["MATHREC_OUTPUTS"] = "/content/drive/MyDrive/CPSC483/outputs"
 
-`notebooks/00_colab_setup.ipynb` sets these for you.
+Part 00 of `notebooks/full_pipeline.ipynb` sets these for you.
 """
 import os
 from pathlib import Path
